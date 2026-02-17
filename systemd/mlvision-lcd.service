@@ -1,0 +1,18 @@
+[Unit]
+Description=MS9132 LCD Display Service (Mars Gaming ML-VISION360)
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=simple
+# Adjust the path and arguments below for your setup:
+#   --size: image size in frame pixels (max ~270 for 480x480 panel)
+#   --rotate: rotation in degrees (0, 90, 180, 270)
+ExecStart=/usr/bin/python3 /usr/local/bin/send_image.py /path/to/your/image.png --size 250 --rotate 0
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target
